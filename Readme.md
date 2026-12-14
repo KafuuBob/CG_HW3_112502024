@@ -76,9 +76,6 @@ HW2 是以 Z 軸為上的慣例（Z = Yaw），這次要對調。
 
 ## 2. 模型矩陣（localToWorld）
 
-### 截圖
-
-![model matrix](images/model.gif)
 
 ### 做法
 
@@ -129,10 +126,6 @@ worldView = R.mult(Matrix4.Trans(pos.mult(-1)));
 
 ## 4. 投影矩陣（Perspective Projection）
 
-### 截圖
-
-![perspective](images/perspective.gif)
-
 ### 做法
 
 ```java
@@ -159,7 +152,8 @@ projection.m[14] = -1.0f;                        // 讓 w = -z，產生透視
 
 ### 截圖
 
-![depth](images/depth.png)
+![depth](images/depth_far.png)
+![depth](images/depth_near.png)
 
 ### 做法：重心座標內插
 
@@ -190,11 +184,7 @@ return w0 * a.z + w1 * b.z + w2 * c.z;
 | 10 | 0.980 |
 | 100 | 0.998 |
 
-距離 1 到 100 的深度全部擠在 0.80 ~ 0.998 之間，乘以 255 後都是接近白色的淺灰，和背景（250）幾乎分不出來。把相機拉近或調大 near，深淺差異就會比較明顯：
-
-| 預設（相機在 z = −10） | 相機拉近 |
-|---|---|
-| ![depth far](images/depth_far.png) | ![depth near](images/depth_near.png) |
+距離 1 到 100 的深度全部擠在 0.80 ~ 0.998 之間，乘以 255 後都是接近白色的淺灰，和背景（250）幾乎分不出來。上方截圖中，第一張是預設的相機位置（z = −10），模型幾乎和背景同色；第二張把相機拉近後，深淺差異就比較明顯。
 
 ---
 
@@ -202,7 +192,7 @@ return w0 * a.z + w1 * b.z + w2 * c.z;
 
 ### 截圖
 
-![camera control](images/camera.gif)
+![camera control](images/camera.png)
 
 ### 做法：第一人稱自由飛行
 
@@ -237,9 +227,8 @@ main_camera.setPositionOrientation(cam_position, cam_position.add(forward));
 
 ### 截圖
 
-| 剔除前 | 剔除後 |
-|---|---|
-| ![before culling](images/cull_before.png) | ![after culling](images/cull_after.png) |
+
+![culling](images/cull.png)
 
 ### 做法
 
@@ -268,9 +257,8 @@ if (Vector3.dot(normal, a) >= 0) continue;   // 背面
 
 ### 截圖
 
-| 裁切前 | 裁切後 |
-|---|---|
-| ![before clipping](images/clip_before.png) | ![after clipping](images/clip_after.png) |
+![clipping](images/clip.png)
+
 
 ### 做法：Liang–Barsky（在齊次裁切座標）
 
